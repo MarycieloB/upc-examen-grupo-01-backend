@@ -2,9 +2,12 @@ package com.empresa.service;
 
 import java.util.List;
 import java.util.Optional;
+
 import org.springframework.stereotype.Service;
+
 import com.empresa.entity.EspecialidadMedica;
 import com.empresa.repository.EspecialidadMedicaRepository;
+
 import lombok.RequiredArgsConstructor;
 
 @Service
@@ -36,5 +39,24 @@ public class EspecialidadMedicaServiceImpl implements EspecialidadMedicaService 
     @Override
     public void eliminar(Integer id) {
         repository.deleteById(id);
+    }
+
+    // Consulta por dos campos
+    @Override
+    public List<EspecialidadMedicaRepository.ConsultaFila> consultar(
+            Integer idDoctor, Integer idTipo) {
+        return repository.consultar(idDoctor, idTipo);
+    }
+
+    // Reporte por tipo de especialidad
+    @Override
+    public List<EspecialidadMedicaRepository.ReporteFila> reportePorEspecialidad() {
+        return repository.reportePorEspecialidad();
+    }
+
+    // Reporte por estado
+    @Override
+    public List<EspecialidadMedicaRepository.ReporteFila> reportePorEstado() {
+        return repository.reportePorEstado();
     }
 }
