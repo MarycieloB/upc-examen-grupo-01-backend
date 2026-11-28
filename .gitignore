@@ -16,3 +16,8 @@ mvnw.cmd
 .springBeans
 .sts4-cache
 bin
+# Configuraciones privadas
+.env
+.env.*
+*.launch
+application-local.properties
