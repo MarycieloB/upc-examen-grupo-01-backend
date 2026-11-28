@@ -442,3 +442,22 @@ Estos ids sirven para probar rápido, pero en Angular **siempre carga los combos
 ## 📄 Licencia
 
 Proyecto desarrollado con fines académicos.
+
+---
+
+## Deploy en Render (PostgreSQL)
+
+El proyecto usa PostgreSQL y lee la configuración desde variables de entorno.
+
+1. Crea una base de datos PostgreSQL en Render y vincúlala al servicio web (Render inyecta `PGHOST`, `PGPORT`, `PGDATABASE`, `PGUSER` y `PGPASSWORD`).
+2. Ejecuta `SQL_Grupo01_Sistema_Medico_postgres.sql` en esa base de datos (crea las 14 tablas, carga los datos y ajusta las secuencias).
+3. Configura el servicio web con:
+   - **Runtime:** Java 25 (Maven)
+   - **Build:** `mvn clean package -DskipTests`
+   - **Start:** `java -jar target/upc-examen-grupo-01-0.0.1-SNAPSHOT.jar`
+4. Variables de entorno opcionales:
+   - `JPA_DDL_AUTO=none` (por defecto; las tablas ya existen gracias al SQL)
+   - `JPA_SHOW_SQL=false`
+   - `PGSSLMODE=require` (por defecto)
+
+El puerto lo asigna Render automáticamente mediante la variable `PORT`.
