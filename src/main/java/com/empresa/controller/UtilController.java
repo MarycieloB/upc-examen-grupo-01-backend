@@ -70,16 +70,30 @@ public class UtilController {
 
     @GetMapping("/listaTipoDeCita")
     @ResponseBody
-    public List<DataCatalogo> listaTipoDeCita() {
-        return dataCatalogoService.listaDataCatalogo(
-                AppSettings.CATALOGO_02_TIPO_DE_CITA);
+    public List<EspecialidadTipoDto> listaTipoDeCita() {
+        return dataCatalogoService
+                .listaDataCatalogo(
+                    AppSettings.CATALOGO_02_TIPO_DE_CITA)
+                .stream()
+                .map(e -> new EspecialidadTipoDto(
+                    e.getIdDataCatalogo(),
+                    e.getDescripcion()
+                ))
+                .toList();
     }
 
     @GetMapping("/listaEstadoDeCita")
     @ResponseBody
-    public List<DataCatalogo> listaEstadoDeCita() {
-        return dataCatalogoService.listaDataCatalogo(
-                AppSettings.CATALOGO_03_ESTADO_DE_CITA);
+    public List<EspecialidadTipoDto> listaEstadoDeCita() {
+        return dataCatalogoService
+                .listaDataCatalogo(
+                    AppSettings.CATALOGO_03_ESTADO_DE_CITA)
+                .stream()
+                .map(e -> new EspecialidadTipoDto(
+                    e.getIdDataCatalogo(),
+                    e.getDescripcion()
+                ))
+                .toList();
     }
 
     @GetMapping("/listaTipoDeDiagnostico")
