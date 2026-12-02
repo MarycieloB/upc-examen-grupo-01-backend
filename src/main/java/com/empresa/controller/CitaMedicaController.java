@@ -1,4 +1,3 @@
-
 package com.empresa.controller;
 
 import java.time.LocalDate;
@@ -19,7 +18,10 @@ import lombok.RequiredArgsConstructor;
 
 @RestController
 @RequestMapping("/api/citaMedica")
-@CrossOrigin(AppSettings.URL_CROSS_ORIGIN)
+@CrossOrigin(origins = {
+    AppSettings.URL_CROSS_ORIGIN,
+    AppSettings.URL_CROSS_ORIGIN_RENDER
+})
 @RequiredArgsConstructor
 public class CitaMedicaController {
 
